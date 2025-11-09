@@ -1,0 +1,293 @@
+/* ===== GLOBAL STYLES ===== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.monsieur-la-doulaise-regular {
+    font-family: "Monsieur La Doulaise", cursive;
+    font-weight: 400;
+    font-style: normal;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #FEFAFF;
+    color: #333;
+}
+
+/* ===== HEADER ===== */
+header {
+    background-color: #FDF2FF;
+    padding: 20px;
+
+    display: flex;            /* important > tout sur une ligne */
+    flex-direction: column;   /* branding AU-DESSUS du nav */
+    align-items: center;      /* centre le nav horizontalement */
+}
+
+/* groupe logo + titre sur la même ligne et aligné à gauche */
+.branding {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    align-self: flex-start;  /* <-- place ce groupe à gauche */
+    /* text-align: left; */   /* pas nécessaire ici */
+}
+
+/* option : réduire la taille du logo si trop grand */
+.branding img {
+    height: 150px; /* mets 70px ou la taille que tu veux */
+}
+
+/* titre */
+.branding h1 {
+    margin: 0;
+    font-family: "Monsieur La Doulaise", cursive;
+    font-size: 3rem;
+}
+
+/* nav centré (par header align-items: center), liens espacés */
+nav {
+    
+    display: flex;
+    gap: 15px;
+}
+
+nav a {
+    margin: 0 10px;
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    text-align: center;
+}
+
+nav a:hover {
+    color: #AA00FF;
+}
+
+
+/* ===== HERO SECTION ===== */
+.hero {
+    background-color: #FBEBFF;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.hero h2 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    color: #555;
+    text-align: center;
+}
+
+/* ===== GRID FOR GALLERY & PREVIEW ===== */
+.grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+.grid img {
+    width: 200px;
+    height: auto;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.grid img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* ===== BLOG ===== */
+/* container */
+.carousel {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+/* track qui défile */
+.carousel-track {
+  display: flex;
+  transition: transform 0.5s ease;
+  will-change: transform;
+}
+
+/* chaque "slide" prend 100% de la largeur visible */
+.carousel-slide {
+  flex: 0 0 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* images responsives */
+.carousel-slide img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* boutons */
+.carousel-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  background: rgba(255,255,255,0.9);
+  border: 0;
+  padding: 8px 12px;
+  font-size: 24px;
+  cursor: pointer;
+  border-radius: 6px;
+  user-select: none;
+}
+.carousel-button.prev { left: 10px; }
+.carousel-button.next { right: 10px; }
+
+/* indicateurs (petits cercles) */
+.carousel-indicators {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 12px;
+  display: flex;
+  gap: 8px;
+  z-index: 6;
+}
+.carousel-indicators button {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.6);
+  cursor: pointer;
+  padding: 0;
+}
+.carousel-indicators button[aria-selected="true"] {
+  background: rgba(255,255,255,1);
+  box-shadow: 0 0 0 3px rgba(0,0,0,0.08) inset;
+}
+
+/* accessibility focus */
+.carousel-button:focus,
+.carousel-indicators button:focus {
+  outline: 2px solid #333;
+  outline-offset: 2px;
+}
+
+/* responsive: réduire la hauteur si petit écran (optionnel) */
+@media (max-width: 600px) {
+  .carousel { max-width: 100%; }
+  .carousel-button { font-size: 20px; padding: 6px 10px; }
+}
+
+.blog-list {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+.image-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2 colonnes de même taille */
+  gap: 0px;
+}
+
+.image-container img {
+  height: 380px;
+  width: auto;
+  margin: auto;
+}
+
+.blog-list article {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border
+}
+
+.preview {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.blog-preview {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ===== GALLERY ===== */
+.gallery .grid {
+    display: grid;
+    /*grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));*/
+    gap: 16px;
+    padding: 10px;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.gallery img {
+    width: 100%;           /* prend la largeur de la case */
+    height: auto;          /* ajuste la hauteur selon le ratio natif */
+    object-fit: contain;   /* affichage complet de l’image sans crop */
+    border-radius: 8px;
+}
+
+/* LIGHTBOX BACKGROUND */
+#lightbox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    cursor: pointer;
+}
+
+/* IMAGE DANS LIGHTBOX */
+#lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    animation: fadeIn 0.3s ease;
+}
+
+/* petite animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background-color: #FDF2FF;
+    text-align: center;
+    padding: 15px 20px;
+    margin-top: 30px;
+    font-size: 0.9rem;
+    color: #777;
+}
+
+/* ===== CONTACT FORM ===== */
+.contact-form {
+    text-align: center;
+}
